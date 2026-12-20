@@ -28,7 +28,12 @@ router.get(
       organizationId,
       ...(query.status === "all" ? {} : { isActive: query.status === "active" }),
       ...(query.search
-        ? { name: { contains: query.search, mode: "insensitive" as const } }
+        ? {
+            OR: [
+              { name: { contains: query.search, mode: "insensitive" as const } },
+              { email: { contains: query.search, mode: "insensitive" as const } },
+            ],
+          }
         : {}),
     };
 

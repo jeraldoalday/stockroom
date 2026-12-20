@@ -44,6 +44,26 @@ describe("Suppliers API", () => {
     expect(list.body.items[0].name).toBe("Acme Distributors");
   });
 
+  it("searches suppliers by email as well as name", async () => {
+    const token = await signUpAndGetToken("owner-email-search@shop.test", "The Shop");
+
+    await request(app)
+      .post("/api/suppliers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "Acme Distributors", email: "orders@zephyr.test" });
+    await request(app)
+      .post("/api/suppliers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "Other Name", email: "hello@other.test" });
+
+    const search = await request(app)
+      .get("/api/suppliers?search=ZEPHYR")
+      .set("Authorization", `Bearer ${token}`);
+    expect(search.status).toBe(200);
+    expect(search.body.total).toBe(1);
+    expect(search.body.items[0].name).toBe("Acme Distributors");
+  });
+
   it("updates a supplier", async () => {
     const token = await signUpAndGetToken("owner2@shop.test", "The Shop");
 

@@ -192,7 +192,7 @@ export function SuppliersPage() {
       </div>
 
       <input
-        placeholder="Search by name..."
+        placeholder="Search by name or email..."
         value={search}
         onChange={(e) => {
           setSearch(e.target.value);

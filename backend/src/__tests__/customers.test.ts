@@ -63,6 +63,26 @@ describe("Customers API", () => {
     expect(search.body.items[0].name).toBe("Jane Regular");
   });
 
+  it("searches customers by email as well as name", async () => {
+    const token = await signUpAndGetToken("owner-email-search@shop.test", "The Shop");
+
+    await request(app)
+      .post("/api/customers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "Jane Regular", email: "orders@zephyr.test" });
+    await request(app)
+      .post("/api/customers")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "Other Name", email: "hello@other.test" });
+
+    const search = await request(app)
+      .get("/api/customers?search=ZEPHYR")
+      .set("Authorization", `Bearer ${token}`);
+    expect(search.status).toBe(200);
+    expect(search.body.total).toBe(1);
+    expect(search.body.items[0].name).toBe("Jane Regular");
+  });
+
   it("updates a customer", async () => {
     const token = await signUpAndGetToken("owner2b@shop.test", "The Shop");
 

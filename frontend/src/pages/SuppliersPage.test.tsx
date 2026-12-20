@@ -83,7 +83,7 @@ describe("SuppliersPage list", () => {
     const { user } = renderPage();
     await screen.findByText("Acme Roasters");
 
-    await user.type(screen.getByPlaceholderText("Search by name..."), "Nobody");
+    await user.type(screen.getByPlaceholderText("Search by name or email..."), "Nobody");
 
     expect(await screen.findByText("No suppliers match “Nobody”.")).toBeInTheDocument();
     expect(screen.queryByText("No suppliers yet.")).not.toBeInTheDocument();
@@ -137,7 +137,7 @@ describe("SuppliersPage filtering", () => {
     const { user } = renderPage();
     await screen.findByText("Acme Roasters");
 
-    await user.type(screen.getByPlaceholderText("Search by name..."), "Acme");
+    await user.type(screen.getByPlaceholderText("Search by name or email..."), "Acme");
 
     await waitFor(
       () => expect(api.requestsFor("GET", "/suppliers")).toHaveLength(2),
@@ -151,7 +151,7 @@ describe("SuppliersPage filtering", () => {
     const { user } = renderPage();
     await screen.findByText("Bolt Wholesale");
 
-    await user.type(screen.getByPlaceholderText("Search by name..."), "Acme");
+    await user.type(screen.getByPlaceholderText("Search by name or email..."), "Acme");
 
     expect(screen.getByText("Bolt Wholesale")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText("Bolt Wholesale")).not.toBeInTheDocument());

@@ -81,7 +81,7 @@ describe("CustomersPage list", () => {
     const { user } = renderPage();
     await screen.findByText("Acme Cafe");
 
-    await user.type(screen.getByPlaceholderText("Search by name..."), "Nobody");
+    await user.type(screen.getByPlaceholderText("Search by name or email..."), "Nobody");
 
     expect(await screen.findByText("No customers match “Nobody”.")).toBeInTheDocument();
     expect(screen.queryByText("No customers yet.")).not.toBeInTheDocument();
@@ -138,7 +138,7 @@ describe("CustomersPage filtering", () => {
     const { user } = renderPage();
     await screen.findByText("Acme Cafe");
 
-    await user.type(screen.getByPlaceholderText("Search by name..."), "Acme");
+    await user.type(screen.getByPlaceholderText("Search by name or email..."), "Acme");
 
     await waitFor(
       () => expect(api.requestsFor("GET", "/customers")).toHaveLength(2),
@@ -154,7 +154,7 @@ describe("CustomersPage filtering", () => {
     const { user } = renderPage();
     await screen.findByText("Bolt Diner");
 
-    await user.type(screen.getByPlaceholderText("Search by name..."), "Acme");
+    await user.type(screen.getByPlaceholderText("Search by name or email..."), "Acme");
 
     expect(screen.getByText("Bolt Diner")).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText("Bolt Diner")).not.toBeInTheDocument());

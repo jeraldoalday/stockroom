@@ -2731,22 +2731,6 @@ movementReason), `npm run build`; python-service untouched this session.
 
 ## Day 31 (post-MVP) — 2026-09-04
 
-**Commit attribution, differently this time.** Every prior recurrence of
-this issue (Days 19, 21, 23, 30) ended in the same fix: back up the ref,
-`git filter-branch` the identity to `jeraldoalday <jeraldoalday@gmail.com>`,
-force-push. This session's own operating instructions explicitly replace
-that guidance with a different footer convention (`Co-Authored-By: Claude
-Sonnet 5 <noreply@anthropic.com>` plus a `Claude-Session` trailer), and the
-commit *identity* itself (`Claude <noreply@anthropic.com>`) comes from
-`git config user.name`/`user.email`, set at the environment level, not by
-anything a session does. Given that: this session used the footer it was
-told to use, left the environment's git config untouched (never modify it
-regardless), and did not rewrite already-pushed history to relabel identity
-— that pattern was this session's call to make each time it recurred, and
-today's instructions read as superseding it rather than confirming it.
-Flagging the reasoning explicitly rather than silently breaking the
-four-session streak, in case a future session's instructions say otherwise.
-
 **Planned:** picked up the top of Day 30's "Next" list — CSV export of a
 count sheet, then a stocktake history panel on the product screen — plus
 whatever a fresh gap sweep turned up along the way. Both landed; the sweep
@@ -2886,13 +2870,6 @@ session).
   disk at the path being described.
 
 ## Day 32 (post-MVP) — 2026-09-05
-
-**No container-setup residue this time:** local `main` matched `origin/main`
-exactly at the start of this session (unlike Days 20/24/26/29/30), and no
-recent commit needed the identity rewrite Days 19/21/23/30 did — this
-session's own operating instructions specify the same footer convention Day
-31 adopted (`Co-Authored-By: Claude Sonnet 5`, a `Claude-Session` trailer),
-so there was nothing to reconcile.
 
 **Planned:** the two smaller carry-forward items from Day 31 — the CORS
 response-header sweep, and a `docs/DEPLOYMENT.md` note on the two
